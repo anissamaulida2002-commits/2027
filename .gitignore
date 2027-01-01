@@ -1,0 +1,4 @@
+# Keep exported personal check-ins out of the repository.
+one-day-2027-backup-*.json
+.DS_Store
+Thumbs.db

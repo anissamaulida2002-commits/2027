@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f5ee">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="2027">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="A simple, private daily check-in for four 2027 resolutions.">
+  <title>One Day · 2027</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="#today" class="brand" aria-label="One Day home"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>one day<span class="brand-year">/ 2027</span></span></a>
+    <button class="utility" id="settings-button" type="button" aria-label="Data and settings">⚙</button>
+  </header>
+  <main class="shell">
+    <section id="today-page" aria-labelledby="today-title">
+      <div class="intro">
+        <p class="eyebrow" id="today-date"></p>
+        <h1 id="today-title">A little every day.</h1>
+        <p class="subtext">Four resolutions. One honest check-in.</p>
+      </div>
+      <div class="date-selection" id="date-selection">
+        <label for="log-date"><span class="date-label">Log date</span><small>Choose today or a past day</small></label>
+        <div class="date-actions"><input type="date" id="log-date" min="2027-01-01" max="2027-12-31" required aria-label="Choose a check-in date"><button type="button" id="return-today">Today</button></div>
+      </div>
+      <div class="check-summary" id="check-summary" role="status">
+        <div class="summary-copy"><span class="summary-status" id="summary-status">Today's check-in</span><span id="summary-note">Answer all four questions to save.</span></div>
+        <div class="completion"><span id="answered-count">0/4</span><div class="completion-track"><div id="completion-fill"></div></div></div>
+      </div>
+      <form id="checkin" novalidate>
+        <fieldset class="question workout">
+          <legend><span class="q-icon" aria-hidden="true">↗</span><span><span id="workout-question">Did you work out today?</span><small>150 workout days</small></span></legend>
+          <div class="choice-grid binary">
+            <label><input type="radio" name="workout" value="yes"><span>Yes</span></label>
+            <label><input type="radio" name="workout" value="no"><span>No</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="question sugar">
+          <legend><span class="q-icon" aria-hidden="true">◇</span><span><span id="sugar-question">Did you have sugar today?</span><small>150 sugar-free days</small></span></legend>
+          <div class="choice-grid binary">
+            <label><input type="radio" name="sugar" value="yes"><span>Yes</span></label>
+            <label><input type="radio" name="sugar" value="no"><span>No</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="question korean">
+          <legend><span class="q-icon korean-icon" aria-hidden="true">한</span><span>How long did you learn Korean?<small>200 hours of Korean</small></span></legend>
+          <div class="choice-grid times">
+            <label><input type="radio" name="korean" value="0"><span>None</span></label>
+            <label><input type="radio" name="korean" value="30"><span>30 min</span></label>
+            <label><input type="radio" name="korean" value="60"><span>1 hr</span></label>
+            <label><input type="radio" name="korean" value="90"><span>1.5 hr</span></label>
+            <label><input type="radio" name="korean" value="120"><span>2 hr</span></label>
+            <label><input type="radio" name="korean" value="custom"><span>Custom</span></label>
+          </div>
+          <div id="custom-time" class="custom-time" hidden>
+            <label for="custom-minutes">Total minutes</label>
+            <input id="custom-minutes" type="number" inputmode="numeric" min="0" max="1440" step="1" placeholder="e.g. 45">
+            <span id="custom-conversion"></span>
+          </div>
+        </fieldset>
+        <fieldset class="question coffee">
+          <legend><span class="q-icon" aria-hidden="true">☕</span><span><span id="coffee-question">Did you have coffee today?</span><small>120 coffee-free days</small></span></legend>
+          <div class="choice-grid binary">
+            <label><input type="radio" name="coffee" value="yes"><span>Yes</span></label>
+            <label><input type="radio" name="coffee" value="no"><span>No</span></label>
+          </div>
+        </fieldset>
+        <div class="save-section">
+          <button type="submit" id="save-button" disabled>Save today's check-in <span aria-hidden="true">→</span></button>
+          <p id="form-note">Every question needs an answer, even if it's no.</p>
+        </div>
+      </form>
+      <div id="year-closed" class="empty-card" hidden>Check-ins open on 1 January 2027. You can still view your progress.</div>
+      <button type="button" id="view-progress" class="text-button">View my year in pixels →</button>
+    </section>
+    <section id="progress-page" hidden aria-labelledby="progress-title">
+      <div class="intro progress-intro">
+        <p class="eyebrow">JAN — DEC 2027</p>
+        <h1 id="progress-title">Your year in pixels.</h1>
+        <p class="subtext">Only saved check-ins leave a mark.</p>
+      </div>
+      <div class="overview" aria-label="Logging consistency">
+        <div><span class="metric-label">Days logged</span><strong id="logged-days">0<span> / 365</span></strong></div>
+        <div><span class="metric-label">Current streak</span><strong id="streak">0<span> days</span></strong></div>
+        <div><span class="metric-label">Goals reached</span><strong id="goals-reached">0<span> / 4</span></strong></div>
+      </div>
+      <div class="legend"><span><i class="legend-dot done"></i> Accomplished</span><span><i class="legend-dot not-done"></i> Logged, not met</span><span><i class="legend-dot blank"></i> Blank = not logged</span></div>
+      <div id="goal-cards" class="goal-cards"></div>
+      <footer class="progress-footer">Missed a check-in? Pick a past date in Today.</footer>
+    </section>
+    <section id="settings-page" hidden aria-labelledby="settings-title">
+      <div class="intro"><p class="eyebrow">YOUR DATA</p><h1 id="settings-title">Keep it yours.</h1><p class="subtext">Your check-ins are stored in this browser on this device.</p></div>
+      <div class="settings-card"><h2>Back up your check-ins</h2><p>Download a JSON backup occasionally, especially before changing phones, clearing browser data, or installing from Safari to your Home Screen.</p><button id="export-button" class="secondary-button">Export backup</button></div>
+      <div class="settings-card"><h2>Restore a backup</h2><p>Import an earlier One Day backup. Existing dates are preserved unless the backup contains a newer saved entry for that date.</p><label class="secondary-button upload-label" for="import-file">Import backup</label><input type="file" id="import-file" accept=".json,application/json" class="visually-hidden"></div>
+      <div class="settings-card"><h2>Daily rules</h2><ul><li>One check-in per calendar date (Asia/Jakarta).</li><li>Use the date picker to fill missed days or edit past answers.</li><li>Future dates are locked. Any date you have not logged stays blank.</li><li>Workout: yes counts. Sugar and coffee: no counts. Korean: every saved minute counts toward 200 hours.</li><li>No account, analytics, or server storage. GitHub hosts the app, not your daily answers.</li></ul></div>
+      <p class="tiny">ONE DAY 2027 · v1.1.0</p>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="#today" data-page="today" class="nav-link"><span aria-hidden="true">✳</span>Today</a>
+    <a href="#progress" data-page="progress" class="nav-link"><span class="pixel-nav" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Progress</a>
+    <a href="#settings" data-page="settings" class="nav-link"><span aria-hidden="true">⚙</span>Data</a>
+  </nav>
+  <dialog id="day-dialog"><div class="dialog-content"><button id="close-dialog" class="utility dialog-close" aria-label="Close day details">×</button><p class="eyebrow">DAILY CHECK-IN</p><h2 id="dialog-date"></h2><div id="dialog-details"></div><button type="button" class="secondary-button edit-day" id="edit-day">Edit this check-in</button></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
